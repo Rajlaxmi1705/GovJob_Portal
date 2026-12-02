@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #061528;
+  --color-navy-900: #0a2342;
+  --color-navy-800: #12325c;
+  --color-navy-700: #1b4476;
+
+  --color-royal-50: #eef3fe;
+  --color-royal-100: #dce6fd;
+  --color-royal-200: #b9ccfa;
+  --color-royal-500: #2f63e0;
+  --color-royal-600: #1f4fd6;
+  --color-royal-700: #1a40ad;
+
+  --color-mist: #f3f6fa;
+  --color-line: #dfe5ee;
+  --color-ink: #13233a;
+  --color-muted: #5b6b82;
+
+  --color-saffron-50: #fff4e8;
+  --color-saffron-500: #e8862a;
+  --color-saffron-700: #a85a12;
+
+  --color-leaf-50: #eaf6ee;
+  --color-leaf-600: #138a3e;
+  --color-leaf-700: #0f6b30;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-mist font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-navy-900;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-royal-500;
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-royal-600 text-white hover:bg-royal-700;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-navy-900 hover:border-royal-200 hover:bg-royal-50;
+  }
+  .btn-ghost {
+    @apply text-navy-800 hover:bg-royal-50;
+  }
+  .btn-danger {
+    @apply border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-royal-500 focus:ring-2 focus:ring-royal-100 focus:outline-none disabled:bg-mist;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-navy-800;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-white;
+  }
+}
+
+/* The single page-load moment: notice board rows settle into place on the landing page. */
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.notice-row {
+  animation: notice-in 0.5s ease-out both;
+}
+
+/* ---------- Login & registration pages ---------- */
+
+/* Form card slides up and fades in once, on page load. */
+@keyframes auth-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.auth-card-in {
+  animation: auth-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.auth-rise {
+  animation: auth-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fills the active slide indicator while the slide is on screen. */
+@keyframes auth-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.auth-progress {
+  transform-origin: left;
+  animation: auth-progress linear both;
+}
+
+/* Soft blurred shapes drifting behind the form card. */
+@keyframes auth-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(12px, -18px);
+  }
+}
+.auth-float {
+  animation: auth-float 12s ease-in-out infinite;
+}
+.auth-float-slow {
+  animation: auth-float 16s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .notice-row,
+  .auth-card-in,
+  .auth-rise,
+  .auth-progress,
+  .auth-float,
+  .auth-float-slow {
+    animation: none;
+  }
+}
